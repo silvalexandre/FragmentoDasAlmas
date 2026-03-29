@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGNVM: RPG Tático</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <nav id="game-nav">
+        <div class="nav-brand">REGNVM</div>
+        <div class="nav-links">
+            <button onclick="changePage('home')">Acampamento</button>
+            <button onclick="changePage('heroes')">Heróis</button>
+            <button onclick="changePage('store')">Loja</button>
+            <button onclick="changePage('forge')">Forja</button>
+            <button onclick="changePage('inventory')">Inventário</button>
+            <button onclick="changePage('battle-prep')" class="nav-btn-battle">Sair do Acampamento ⚔️</button>
+        </div>
+        <div class="nav-resources" style="font-size: 1rem;">
+            <span>💰 <span id="nav-gold">100</span></span>
+            <span>🦴 <span id="nav-mat-bone">0</span></span>
+            <span>🔮 <span id="nav-mat-essence">0</span></span>
+            <span>✨ <span id="nav-mat-crystal">0</span></span>
+        </div>
+    </nav>
+
+    <section id="page-home" class="page active">
+        <header><h1>Acampamento Base</h1><h2>Gerencie seus recursos e prepare-se para a guerra.</h2></header>
+        <div class="welcome-box">Vá caçar monstros para obter espólios de forja, ou enfrente a Guilda rival!</div>
+    </section>
+
+    <section id="page-heroes" class="page">
+        <header><h1>Quartel de Heróis</h1><h2>Equipe armas e veja a progressão do seu esquadrão.</h2></header>
+        <div class="roster-container" style="max-width: 1000px; margin: 0 auto;">
+            <div class="roster" id="heroes-management-roster">
+                </div>
+        </div>
+    </section>
+
+    <section id="page-store" class="page">
+        <header><h1>Loja do Mercador</h1></header>
+        <h3 style="color:#ffd700; border-bottom: 1px solid #333; padding-bottom:5px; width: 100%; max-width: 1000px;">Consumíveis</h3>
+        <div class="shop-grid">
+            <div class="shop-card"><h3>Poção de Vida ❤️</h3><p>Cura 500 HP.</p><button class="btn-buy" onclick="buyItem('potion_hp')">Comprar (💰 50)</button></div>
+            <div class="shop-card"><h3>Pena de Fênix 🪶</h3><p>Revive um herói abatido com 50% de HP.</p><button class="btn-buy" onclick="buyItem('phoenix')">Comprar (💰 150)</button></div>
+            <div class="shop-card"><h3>Elixir de Mana 💙</h3><p>Restaura 50 EP.</p><button class="btn-buy" onclick="buyItem('potion_ep')">Comprar (💰 80)</button></div>
+        </div>
+        
+        <h3 style="color:#ffd700; border-bottom: 1px solid #333; padding-bottom:5px; width: 100%; max-width: 1000px; margin-top: 30px;">Equipamentos Místicos</h3>
+        <div class="shop-grid">
+            <div class="shop-card"><h3>Espada do Santo Guerreiro 🗡️</h3><p>Ataque +80. Exclusivo: Herói.</p><button class="btn-buy" onclick="buyItem('eq_espada_santo')">Comprar (💰 300)</button></div>
+            <div class="shop-card"><h3>Cajado do Vazio 🪵</h3><p>Ataque +90. Exclusivo: Mago.</p><button class="btn-buy" onclick="buyItem('eq_cajado_vazio')">Comprar (💰 350)</button></div>
+            <div class="shop-card"><h3>Machado Dores da Alma 🪓</h3><p>Ataque +100. Exclusivo: Homem-Fera.</p><button class="btn-buy" onclick="buyItem('eq_machado_dores')">Comprar (💰 400)</button></div>
+            <div class="shop-card"><h3>Maça Celestial 🔨</h3><p>Ataque +70. Exclusivo: Clérigo.</p><button class="btn-buy" onclick="buyItem('eq_maca_celestial')">Comprar (💰 250)</button></div>
+        </div>
+    </section>
+
+    <section id="page-forge" class="page">
+        <header><h1>Forja Ancestral</h1><h2>Crie relíquias usando peças de monstros.</h2></header>
+        <div class="shop-grid">
+            <div class="shop-card forge-card">
+                <h3>Foice do Vazio 🗡️</h3><p>Aplica Feridas Profundas (Cura inimiga cai pela metade).</p>
+                <div style="font-size: 0.9rem; margin-top:10px; color:#ebd5b3;">Requer:<br>🔮 3x Essências Sombrias<br>🦴 2x Ossos</div>
+                <button class="btn-forge" onclick="forgeItem('foice_vazio')">Forjar</button>
+            </div>
+            <div class="shop-card forge-card">
+                <h3>Égide da Luz 🛡️</h3><p>Aumenta permanentemente a Defesa da equipe em +50.</p>
+                <div style="font-size: 0.9rem; margin-top:10px; color:#ebd5b3;">Requer:<br>✨ 3x Cristais de Luz<br>🦴 2x Ossos</div>
+                <button class="btn-forge" onclick="forgeItem('escudo_luz')">Forjar</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-inventory" class="page">
+        <header><h1>Seu Inventário</h1></header>
+        <div class="inventory-box" id="inventory-display">Vazio.</div>
+    </section>
+
+    <section id="page-battle-prep" class="page">
+        <div class="arena" style="margin-top: 20px;">
+            <div class="team light-team">
+                <h3 style="color: var(--color-hero);">SUA FORMAÇÃO</h3>
+                <div class="formation">
+                    <div class="supports">
+                        <div class="slot support-slot" id="player-sup1" onclick="assignPlayerSlot(this, 'sup1')">Sup 1</div>
+                        <div class="slot support-slot" id="player-sup2" onclick="assignPlayerSlot(this, 'sup2')">Sup 2</div>
+                    </div>
+                    <div class="attacker">
+                        <div class="slot attacker-slot" id="player-atk" onclick="assignPlayerSlot(this, 'atk')">Atacante</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vs-center" style="width: 300px;">
+                <div id="status-bar">Preencha sua formação abaixo!</div>
+                <button id="pve-btn" disabled onclick="startPvE()" style="border-color:#4da6ff; color:#4da6ff; margin-bottom: 10px; width: 100%;">Caçar Monstros (PvE)</button>
+            </div>
+        </div>
+
+        <div class="roster-container" id="roster-area" style="width: 100%; max-width: 1400px;">
+            <h2 style="text-align: center; border-bottom: 1px solid #333; padding-bottom: 10px;">Seus Heróis</h2>
+            <div class="roster" id="battle-prep-roster">
+                </div>
+        </div>
+    </section>
+
+    <section id="page-pve-combat" class="page">
+        <div class="pve-layout">
+            <div class="pve-top-half">
+                <div class="pve-scenario-panel">
+                    <h3 style="margin-top:0;">Cenário</h3>
+                    <p id="pve-location" style="color:#aaa; font-style:italic;">Floresta Obscura</p>
+                </div>
+                
+                <div class="pve-monster-panel">
+                    <h2 id="pve-monster-name" style="color:#ff4d4d; margin-top:0;">Monstro</h2>
+                    <div class="bar-bg" style="width: 80%; height: 15px; margin-bottom: 10px;"><div id="pve-monster-hp" class="hp-fill"></div></div>
+                    <img id="pve-monster-img" src="" alt="Monstro">
+                </div>
+
+                <div class="pve-actions-panel">
+                    <div id="pve-command-panel">
+                        <h3 id="pve-turn-indicator" style="color:#ffd700; margin-top:0;">Turno: ---</h3>
+                        <div id="pve-action-buttons" class="action-buttons"></div>
+                    </div>
+                    <div id="pve-battle-log" class="pve-log"></div>
+                </div>
+            </div>
+
+            <div class="pve-bottom-half">
+                <div id="pve-player-roster" class="pve-player-cards"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-loot" class="page">
+        <h1 id="loot-winner" style="color: #ffd700; font-size: 3rem; text-align: center; margin-top: 50px;">Fim de Batalha!</h1>
+        <div class="inventory-box" style="text-align: center; width: 400px; margin: 40px auto;">
+            <h3 id="xp-reward" style="color: #4da6ff; margin-bottom: 20px;"></h3>
+            <h3>Recompensas:</h3>
+            <p style="font-size: 1.5rem; color: #ffd700;">💰 +<span id="loot-gold">0</span> Ouro</p>
+            <p style="font-size: 1.2rem; color: #fff;">🦴 +<span id="loot-bone">0</span> Ossos</p>
+            <p style="font-size: 1.2rem; color: #a77cdb;">🔮 +<span id="loot-essence">0</span> Essências</p>
+            <p style="font-size: 1.2rem; color: #4da6ff;">✨ +<span id="loot-crystal">0</span> Cristais</p>
+            <button class="btn-skill" style="margin-top: 30px;" onclick="changePage('home')">Voltar para a Cidade</button>
+        </div>
+    </section>
+
+    <div id="custom-modal-overlay" class="modal-overlay hidden">
+        <div class="modal-box" id="standard-modal">
+            <h3 id="modal-title">Aviso</h3>
+            <p id="modal-message">Sua mensagem aqui.</p>
+            <div class="modal-buttons">
+                <button id="modal-btn-cancel" class="btn-cancel hidden" onclick="fecharModal(false)">Cancelar</button>
+                <button id="modal-btn-confirm" class="btn-confirm" onclick="fecharModal(true)">OK</button>
+            </div>
+        </div>
+        
+        <div class="modal-box hidden" id="hero-equip-modal">
+            <h3 id="hero-modal-title">Herói</h3>
+            <div style="text-align: left; margin-bottom: 15px;">
+                <p>Nível: <span id="hero-modal-level" style="color:#ffd700; font-weight:bold;">1</span></p>
+                <div class="bar-bg" style="height: 10px; margin-bottom: 5px;"><div class="ep-fill" id="hero-modal-xp-bar" style="width: 0%; background:#4da6ff;"></div></div>
+                <p style="font-size: 0.8rem; text-align: right; margin-top: 0;"><span id="hero-modal-xp">0</span> / <span id="hero-modal-xpnext">100</span> XP</p>
+                <p style="font-size: 0.9rem; color:#aaa;" id="hero-modal-stats"></p>
+            </div>
+            <div style="text-align: left; margin-bottom: 15px;">
+                <label for="weapon-select" style="color:#ebd5b3; display:block; margin-bottom:5px;">Arma Equipada:</label>
+                <select id="weapon-select" class="game-select">
+                    <option value="">Nenhuma</option>
+                </select>
+            </div>
+            <button class="btn-confirm" onclick="fecharModalEquip()">Fechar</button>
+        </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>

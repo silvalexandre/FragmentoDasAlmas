@@ -1,0 +1,112 @@
+:root {
+    --bg-color: #080808; --text-main: #ebd5b3; --text-muted: #aaaaaa; --card-bg: #1a1a1a;
+    --color-hero: #d1a054; --color-mage: #7a59d9; --color-cleric: #00a0b0; 
+    --color-beast: #44c644; --color-demon: #d92020; --color-divine: #fceea7;
+}
+
+body { background-color: var(--bg-color); color: var(--text-main); font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; min-height: 100vh; }
+header { text-align: center; margin-bottom: 20px; }
+h1 { font-family: 'Georgia', serif; font-size: 2.5rem; margin: 0; text-transform: uppercase; }
+
+/* --- NAVEGAÇÃO --- */
+#game-nav { width: 100%; background: #111; border-bottom: 2px solid #333; display: flex; justify-content: space-between; align-items: center; padding: 10px 30px; box-sizing: border-box; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.8); }
+.nav-brand { font-family: 'Georgia', serif; font-size: 1.5rem; font-weight: bold; color: #ffd700; letter-spacing: 2px; }
+.nav-links { display: flex; gap: 15px; }
+.nav-links button { background: transparent; border: none; color: #aaa; font-size: 1.1rem; font-weight: bold; text-transform: uppercase; cursor: pointer; padding: 10px 15px; border-radius: 5px; transition: 0.3s; font-family: 'Segoe UI', sans-serif; }
+.nav-links button:hover { color: #ebd5b3; background: rgba(255,255,255,0.1); }
+.nav-btn-battle { border: 1px solid #ff4d4d !important; color: #ff4d4d !important; }
+.nav-btn-battle:hover { background: #ff4d4d !important; color: #fff !important; }
+.nav-resources { display: flex; gap: 20px; font-size: 1.2rem; font-weight: bold; color: #fff; }
+
+.page { display: none; width: 100%; max-width: 1400px; padding: 20px; box-sizing: border-box; flex-direction: column; align-items: center; }
+.page.active { display: flex; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- LOJA, FORJA E INVENTÁRIO --- */
+.welcome-box { background: rgba(26,26,26,0.9); border: 1px solid #333; padding: 30px; border-radius: 10px; text-align: center; font-size: 1.2rem; max-width: 600px; }
+.shop-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; width: 100%; margin-top: 20px; }
+.shop-card { background: rgba(26,26,26,0.9); border: 2px solid #444; border-radius: 10px; padding: 20px; width: 300px; display: flex; flex-direction: column; justify-content: space-between; }
+.shop-card h3 { margin-top: 0; color: #fff; border-bottom: 1px solid #555; padding-bottom: 10px; }
+.shop-card p { font-size: 0.9rem; color: #aaa; line-height: 1.4; flex-grow: 1; }
+.btn-buy, .btn-forge { background: #28a745; border: none; color: #fff; padding: 12px; font-weight: bold; font-size: 1.1rem; border-radius: 5px; cursor: pointer; transition: 0.2s; margin-top: 15px; }
+.btn-buy:hover { background: #218838; transform: scale(1.02); }
+.forge-card { border-color: #4da6ff; }
+.btn-forge { background: #007bff; }
+.btn-forge:hover { background: #0069d9; }
+.inventory-box { background: rgba(26,26,26,0.9); border: 2px solid #ebd5b3; padding: 30px; border-radius: 10px; width: 100%; max-width: 800px; font-size: 1.2rem; line-height: 1.8; color: #fff; }
+
+/* --- ROSTER E CARTAS DE HERÓI --- */
+.roster-container { width: 100%; background: rgba(10,10,10,0.8); padding: 20px; border-radius: 10px; margin-top: 20px; }
+.roster { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.card { background-color: var(--card-bg); border: 2px solid #333; border-radius: 8px; width: 150px; display: flex; flex-direction: column; cursor: pointer; transition: 0.3s; position: relative; overflow: hidden; }
+.card:hover { transform: translateY(-10px); border-color: #ebd5b3; }
+.card.selected { border-color: #ffd700; transform: translateY(-15px); box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
+.card-img { width: 100%; height: 180px; object-fit: cover; object-position: top; border-bottom: 2px solid #333; }
+.card-content { padding: 10px; text-align: center; }
+.class-name { font-weight: bold; text-transform: uppercase; font-size: 1rem; margin-bottom: 5px;}
+.level-badge { position: absolute; top: 5px; left: 5px; background: rgba(0,0,0,0.8); border: 1px solid #ffd700; color: #ffd700; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 0.8rem; z-index: 10; }
+
+/* --- ARENA PREP --- */
+.arena { display: flex; width: 100%; justify-content: space-between; background: radial-gradient(circle at center, #1b2026, #0a0c0f); border: 3px solid #333; border-radius: 15px; padding: 30px; box-shadow: 0 15px 30px rgba(0,0,0,0.8); }
+.team { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.formation { display: flex; align-items: center; gap: 20px; justify-content: center; width: 100%; }
+.supports { display: flex; flex-direction: column; gap: 15px; }
+
+.slot { background-color: rgba(0,0,0,0.6); border: 2px dashed #555; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; color: #777; font-weight: bold; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; padding-bottom: 5px; }
+.slot:hover { border-color: var(--text-main); color: var(--text-main); }
+.attacker-slot { width: 150px; height: 220px; }
+.support-slot { width: 110px; height: 140px; font-size: 0.9rem; }
+.slot img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0.6; z-index: 1; filter: grayscale(50%); transition: 0.3s; }
+.slot span { position: relative; z-index: 2; background: rgba(0,0,0,0.8); padding: 2px; width: 100%; font-size: 0.8rem; text-align: center; }
+
+.vs-center { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 250px; text-align: center; gap: 20px; }
+button { background: transparent; border: 2px solid var(--text-main); color: var(--text-main); padding: 12px 20px; font-size: 1.1rem; font-weight: bold; text-transform: uppercase; cursor: pointer; border-radius: 5px; transition: 0.3s; }
+button:disabled { border-color: #444; color: #444; cursor: not-allowed; }
+button:not(:disabled):hover { background: var(--text-main); color: var(--bg-color); }
+
+/* --- PVE COMBATE --- */
+.pve-layout { width: 100%; max-width: 1200px; border: 5px solid #222; display: flex; flex-direction: column; background-color: #0b1016; margin-top: 20px; }
+.pve-top-half { display: flex; height: 450px; border-bottom: 5px solid #222; }
+.pve-scenario-panel { width: 20%; border-right: 5px solid #222; padding: 20px; background: rgba(0,0,0,0.5); }
+.pve-monster-panel { flex: 1; border-right: 5px solid #222; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; position: relative; background: radial-gradient(circle, #2a1b1b, #000); }
+#pve-monster-img { max-height: 280px; object-fit: contain; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+.pve-actions-panel { width: 30%; padding: 15px; display: flex; flex-direction: column; background: rgba(0,0,0,0.5); }
+.pve-log { flex-grow: 1; margin-top: 15px; background: #000; border: 1px solid #444; padding: 10px; overflow-y: auto; font-family: monospace; font-size: 0.9rem; line-height: 1.4; }
+
+.pve-bottom-half { padding: 20px; background: #111; display: flex; justify-content: center; align-items: center; }
+.pve-player-cards { display: flex; gap: 30px; }
+.pve-card { width: 140px; height: 200px; border: 3px solid #555; background: #000; display: flex; flex-direction: column; cursor: pointer; transition: 0.2s; position: relative;}
+.pve-card img { width: 100%; height: 120px; object-fit: cover; opacity: 0.7;}
+.pve-card .info { padding: 5px; text-align: center; font-size: 0.8rem; font-weight: bold; }
+.pve-card.active-turn { border-color: #ffd700; box-shadow: 0 0 15px #ffd700; }
+.pve-card.targetable-ally { border-color: #28a745; cursor: crosshair; animation: pulse-ally 0.8s infinite alternate;}
+@keyframes pulse-ally { from { box-shadow: 0 0 10px #28a745; } to { box-shadow: 0 0 30px #28a745; } }
+
+.action-buttons { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.btn-skill { padding: 12px; font-size: 1rem; font-weight: bold; background: #1a1a1a; color: #fff; border: 2px solid #333; border-radius: 5px; cursor: pointer; transition: 0.2s; text-align: left; position: relative;}
+.btn-skill:hover { border-color: #ffd700; background: #333; transform: scale(1.02);}
+.btn-skill.disabled { opacity: 0.5; border-color: #ff4d4d; cursor: not-allowed; }
+.btn-skill.disabled:hover { transform: none; background: #1a1a1a; }
+.btn-item-action { border-color: #a77cdb; color: #ebd5b3; text-align: center;}
+.btn-item-action:hover { background: #a77cdb; color: #000; }
+
+/* Barras */
+.bar-bg { width: 100%; height: 8px; background: #333; border: 1px solid #000; border-radius: 4px; overflow: hidden; position: relative;}
+.hp-fill { height: 100%; background: #28a745; width: 100%; transition: width 0.3s; }
+
+/* --- MODAIS --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); display: flex; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(5px); }
+.modal-overlay.hidden { display: none !important; }
+.modal-box { background: #1a1a1a; border: 2px solid #ebd5b3; border-radius: 10px; padding: 30px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.8); animation: modalPop 0.3s ease-out; }
+@keyframes modalPop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-box h3 { margin-top: 0; color: #ffd700; border-bottom: 1px solid #444; padding-bottom: 10px; font-family: 'Georgia', serif; }
+.modal-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 20px;}
+.modal-buttons button { padding: 10px 20px; font-size: 1rem; cursor: pointer; border-radius: 5px; font-weight: bold; }
+.btn-confirm { background: #d1a054; color: #000; border: none; width: 100%; padding: 10px; font-size: 1.1rem; border-radius: 5px; cursor: pointer; font-weight: bold;}
+.btn-confirm:hover { background: #ebd5b3; }
+.btn-cancel { background: transparent; color: #ff4d4d; border: 1px solid #ff4d4d; }
+.btn-cancel:hover { background: #ff4d4d; color: #fff; }
+
+.game-select { width: 100%; padding: 10px; background: #000; color: #ebd5b3; border: 1px solid #555; border-radius: 5px; font-size: 1rem; cursor: pointer; outline: none; }
+.game-select:focus { border-color: #ffd700; }
